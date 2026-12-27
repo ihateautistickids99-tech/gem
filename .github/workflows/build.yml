@@ -9,9 +9,15 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
+      - name: Put files in the right folders
+        run: |
+          mkdir -p src/main/java/me/gems src/main/resources
+          find . -name '*.java' ! -path './src/main/*' -exec mv {} src/main/java/me/gems/ \;
+          find . \( -name plugin.yml -o -name config.yml \) ! -path './src/main/*' -exec mv {} src/main/resources/ \;
+          for f in Abilities Gem GemListener GemsPlugin Menus; do test -f src/main/java/me/gems/$f.java || { echo "ERROR: missing $f.java"; exit 1; }; done
+          for f in plugin.yml config.yml; do test -f src/main/resources/$f || { echo "ERROR: missing $f"; exit 1; }; done
       - run: mvn -B package
       - uses: actions/upload-artifact@v6
         with:
           name: CustomGems
           path: target/*.jar
-         
