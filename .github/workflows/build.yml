@@ -9,13 +9,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - name: Put files in the right folders
+      - name: Set up files for 1.21.11
         run: |
           mkdir -p src/main/java/me/gems src/main/resources
           find . -name '*.java' ! -path './src/main/*' -exec mv {} src/main/java/me/gems/ \;
           find . \( -name plugin.yml -o -name config.yml \) ! -path './src/main/*' -exec mv {} src/main/resources/ \;
-          for f in Abilities Gem GemListener GemsPlugin Menus; do test -f src/main/java/me/gems/$f.java || { echo "ERROR: missing $f.java"; exit 1; }; done
-          for f in plugin.yml config.yml; do test -f src/main/resources/$f || { echo "ERROR: missing $f"; exit 1; }; done
+          sed -i "s/api-version: .*/api-version: '1.21.11'/" src/main/resources/plugin.yml
+          sed -i 's#\[26.3.build,)#1.21.11-R0.1-SNAPSHOT#; s#<maven.compiler.release>25<#<maven.compiler.release>21<#' pom.xml
       - run: mvn -B package
       - uses: actions/upload-artifact@v6
         with:
