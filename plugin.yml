@@ -1,0 +1,17 @@
+name: CustomGems
+version: 1.0.0
+main: me.gems.GemsPlugin
+api-version: '26.3'
+description: 34 custom gems with abilities, passives, traders and upgraders
+commands:
+  gems:
+    description: Open the gem menu
+    usage: /gems
+    aliases: [gem]
+  ability:
+    description: Use a gem ability
+    usage: /ability <1|2|3>
+permissions:
+  gems.admin:
+    description: Choose gems and get traders and upgraders
+    default: op

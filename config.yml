@@ -1,0 +1,6 @@
+# Give new players a random tier 1 gem
+random-gem-on-first-join: true
+# true: swapping keeps your tier. false: swapping resets to tier 1
+trader-keeps-tier: true
+# 0.5 = half cooldowns, 2.0 = double
+cooldown-multiplier: 1.0
